@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Cliente - Método Eixo</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.3s ease-in-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Ajustes finos de Scrollbar */
+        body { -webkit-font-smoothing: antialiased; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        
+        /* Efeito de vidro para o overlay mobile */
+        .glass-effect { backdrop-filter: blur(4px); }
+    </style>
+</head>
+<body class="bg-slate-900 text-white font-sans antialiased overflow-hidden">
+
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/50 z-20 hidden md:hidden glass-effect transition-opacity duration-300 opacity-0"></div>
+
+    <header class="md:hidden bg-slate-800 border-b border-slate-700 p-4 flex justify-between items-center z-10 relative shadow-md">
+        <span class="text-lg font-bold font-serif text-white">Método Eixo</span>
+        <button id="mobile-menu-btn" class="text-white p-2 hover:bg-slate-700 rounded-lg transition-colors">
+            <i data-feather="menu" class="h-6 w-6"></i>
+        </button>
+    </header>
+
+    <div class="flex flex-col md:flex-row h-screen">
+        
+        <aside id="sidebar" class="w-72 md:w-80 bg-slate-800 p-4 flex flex-col border-r border-slate-700 shrink-0 z-30 
+                    fixed inset-y-0 left-0 transform -translate-x-full md:relative md:translate-x-0 transition-transform duration-300 ease-in-out shadow-2xl md:shadow-none h-full overflow-y-auto">
+            
+            <div class="md:hidden flex justify-end mb-2">
+                <button id="close-menu-btn" class="text-slate-400 hover:text-white p-2 transition-colors">
+                    <i data-feather="x" class="h-6 w-6"></i>
+                </button>
+            </div>
+
+            <div>
+                <h1 class="text-2xl font-bold text-center mb-6 font-serif tracking-wide text-white hidden md:block">Método Eixo</h1>
+                
+                <div class="flex justify-center mb-4">
+                    <img class="w-20 h-20 rounded-full border-4 border-slate-700 object-cover shadow-lg" src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Foto do Cliente">
+                </div>
+                
+                <div class="text-center mb-8">
+                    <h2 class="text-xl font-bold text-slate-100">Fulano de Tal</h2>
+                    <p class="text-xs text-blue-400 font-bold uppercase tracking-wider bg-blue-900/30 py-1 px-3 rounded-full inline-block mt-2">Mentoria Premium</p>
+                </div>
+
+                <nav id="main-nav" class="flex flex-col space-y-2">
+                    <button data-target="main-view" class="nav-btn bg-blue-600 text-white w-full py-3 px-4 rounded-lg flex items-center font-bold transition-all duration-200 shadow-lg shadow-blue-900/20">
+                        <i class="h-5 w-5 mr-3" data-feather="grid"></i>Módulos
+                    </button>
+                    
+                    <button data-target="info-view" class="nav-btn text-slate-400 hover:bg-slate-700 hover:text-white w-full py-3 px-4 rounded-lg flex items-center transition-all duration-200 text-left">
+                        <i class="h-5 w-5 mr-3 shrink-0" data-feather="info"></i>
+                        <span class="truncate">Sobre a Mentoria</span>
+                    </button>
+                    
+                    <button data-target="schedule-view" class="nav-btn text-slate-400 hover:bg-slate-700 hover:text-white w-full py-3 px-4 rounded-lg flex items-center transition-all duration-200 text-left">
+                        <i class="h-5 w-5 mr-3 shrink-0" data-feather="calendar"></i>
+                        <span id="nav-schedule-text" class="truncate">Cronograma (0/5)</span>
+                    </button>
+                    
+                    <button data-target="drive-view" class="nav-btn text-slate-400 hover:bg-slate-700 hover:text-white w-full py-3 px-4 rounded-lg flex items-center transition-all duration-200 text-left">
+                        <i class="h-5 w-5 mr-3 shrink-0" data-feather="hard-drive"></i>
+                        Acesso ao Drive
+                    </button>
+                    
+                    <button data-target="contract-view" class="nav-btn text-slate-400 hover:bg-slate-700 hover:text-white w-full py-3 px-4 rounded-lg flex items-center transition-all duration-200 text-left">
+                        <i class="h-5 w-5 mr-3 shrink-0" data-feather="file-text"></i>
+                        Contrato
+                    </button>
+                    
+                    <a href="https://wa.me/" target="_blank" class="text-slate-400 hover:bg-slate-700 hover:text-white w-full py-3 px-4 rounded-lg flex items-center transition-all duration-200 mt-4 border border-slate-700 hover:border-green-500/50 group">
+                        <i class="h-5 w-5 mr-3 shrink-0 text-green-500" data-feather="message-circle"></i>
+                        <span class="group-hover:text-green-400 transition-colors">Suporte WhatsApp</span>
+                    </a>
+                </nav>
+            </div>
+            
+            <div class="mt-auto pt-6 border-t border-slate-700 pb-4">
+                <div class="bg-gradient-to-r from-slate-700 to-slate-800 p-4 rounded-lg border border-slate-600 shadow-inner">
+                    <p class="font-bold text-xs uppercase mb-1 text-slate-400 flex items-center"><i data-feather="clock" class="w-3 h-3 mr-1"></i> Rotina Financeira</p>
+                    <p class="font-bold text-white">Sábado às 16h</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 p-4 md:p-10 overflow-y-auto h-full relative w-full bg-slate-900">
+            
+            <section id="main-view" class="view-section animate-fade-in pb-10">
+                <header class="mb-10 flex flex-col md:flex-row md:items-end justify-between border-b border-slate-800 pb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold font-serif text-white">Módulos do Método</h2>
+                        <p class="text-slate-400 mt-2">Sua jornada de transformação financeira passo a passo.</p>
+                    </div>
+                </header>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">                    
+                    <article class="group bg-slate-800/50 rounded-xl border border-slate-700 p-6 hover:bg-slate-800 hover:border-blue-500/50 transition-all hover:-translate-y-1 duration-300 flex flex-col h-full">
+                        <div class="mb-6">
+                            <div class="flex justify-between items-start">
+                                <span class="text-[10px] font-bold text-blue-400 uppercase tracking-widest border border-blue-900 bg-blue-900/20 px-2 py-1 rounded">Módulo 01</span>
+                                <div class="h-8 w-8 rounded-full bg-slate-700 flex items-center justify-center text-slate-400 group-hover:bg-blue-600 group-hover:text-white transition-colors">1</div>
+                            </div>
+                            <h3 class="font-bold text-xl mt-4 text-white">Orçamento e Alinhamento</h3>
+                            <p class="text-sm text-slate-400 mt-2 leading-relaxed">Entenda seus números e organize a casa para começar a crescer.</p>
+                        </div>
+                        <div class="mt-auto border-t border-slate-700/50 pt-4">
+                            <button class="open-materials-btn w-full flex items-center justify-center py-2 px-4 bg-slate-700 hover:bg-blue-600 rounded-lg text-sm font-bold text-white transition-all" data-session="1">
+                                <i class="h-4 w-4 mr-2" data-feather="folder"></i> Acessar Materiais
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="group bg-slate-800/50 rounded-xl border border-slate-700 p-6 hover:bg-slate-800 hover:border-purple-500/50 transition-all hover:-translate-y-1 duration-300 flex flex-col h-full">
+                        <div class="mb-6">
+                            <div class="flex justify-between items-start">
+                                <span class="text-[10px] font-bold text-purple-400 uppercase tracking-widest border border-purple-900 bg-purple-900/20 px-2 py-1 rounded">Módulo 02</span>
+                                <div class="h-8 w-8 rounded-full bg-slate-700 flex items-center justify-center text-slate-400 group-hover:bg-purple-600 group-hover:text-white transition-colors">2</div>
+                            </div>
+                            <h3 class="font-bold text-xl mt-4 text-white">Mentalidade e Comportamento</h3>
+                            <p class="text-sm text-slate-400 mt-2 leading-relaxed">Ressignifique sua relação com o dinheiro e elimine crenças limitantes.</p>
+                        </div>
+                        <div class="mt-auto border-t border-slate-700/50 pt-4">
+                            <button class="open-materials-btn w-full flex items-center justify-center py-2 px-4 bg-slate-700 hover:bg-purple-600 rounded-lg text-sm font-bold text-white transition-all" data-session="2">
+                                <i class="h-4 w-4 mr-2" data-feather="folder"></i> Acessar Materiais
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="group bg-slate-800/50 rounded-xl border border-slate-700 p-6 hover:bg-slate-800 hover:border-green-500/50 transition-all hover:-translate-y-1 duration-300 flex flex-col h-full">
+                        <div class="mb-6">
+                            <div class="flex justify-between items-start">
+                                <span class="text-[10px] font-bold text-green-400 uppercase tracking-widest border border-green-900 bg-green-900/20 px-2 py-1 rounded">Módulo 03</span>
+                                <div class="h-8 w-8 rounded-full bg-slate-700 flex items-center justify-center text-slate-400 group-hover:bg-green-600 group-hover:text-white transition-colors">3</div>
+                            </div>
+                            <h3 class="font-bold text-xl mt-4 text-white">Metas e Renda Extra</h3>
+                            <p class="text-sm text-slate-400 mt-2 leading-relaxed">Transforme sonhos em planos concretos com datas e valores.</p>
+                        </div>
+                        <div class="mt-auto border-t border-slate-700/50 pt-4">
+                            <button class="open-materials-btn w-full flex items-center justify-center py-2 px-4 bg-slate-700 hover:bg-green-600 rounded-lg text-sm font-bold text-white transition-all" data-session="3">
+                                <i class="h-4 w-4 mr-2" data-feather="folder"></i> Acessar Materiais
+                            </button>
+                        </div>
+                    </article>
+
+                     <article class="group bg-slate-800/50 rounded-xl border border-slate-700 p-6 hover:bg-slate-800 hover:border-yellow-500/50 transition-all hover:-translate-y-1 duration-300 flex flex-col h-full">
+                        <div class="mb-6">
+                            <div class="flex justify-between items-start">
+                                <span class="text-[10px] font-bold text-yellow-400 uppercase tracking-widest border border-yellow-900 bg-yellow-900/20 px-2 py-1 rounded">Módulo 04</span>
+                                <div class="h-8 w-8 rounded-full bg-slate-700 flex items-center justify-center text-slate-400 group-hover:bg-yellow-600 group-hover:text-white transition-colors">4</div>
+                            </div>
+                            <h3 class="font-bold text-xl mt-4 text-white">Investimentos</h3>
+                            <p class="text-sm text-slate-400 mt-2 leading-relaxed">O básico bem feito do mundo dos investimentos.</p>
+                        </div>
+                        <div class="mt-auto border-t border-slate-700/50 pt-4">
+                            <button class="open-materials-btn w-full flex items-center justify-center py-2 px-4 bg-slate-700 hover:bg-yellow-600 rounded-lg text-sm font-bold text-white transition-all" data-session="4">
+                                <i class="h-4 w-4 mr-2" data-feather="folder"></i> Acessar Materiais
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="group bg-slate-800/50 rounded-xl border border-slate-700 p-6 hover:bg-slate-800 hover:border-red-500/50 transition-all hover:-translate-y-1 duration-300 flex flex-col h-full">
+                        <div class="mb-6">
+                            <div class="flex justify-between items-start">
+                                <span class="text-[10px] font-bold text-red-400 uppercase tracking-widest border border-red-900 bg-red-900/20 px-2 py-1 rounded">Módulo 05</span>
+                                <div class="h-8 w-8 rounded-full bg-slate-700 flex items-center justify-center text-slate-400 group-hover:bg-red-600 group-hover:text-white transition-colors">5</div>
+                            </div>
+                            <h3 class="font-bold text-xl mt-4 text-white">Encerramento</h3>
+                            <p class="text-sm text-slate-400 mt-2 leading-relaxed">Consolidação do aprendizado e próximos passos para o futuro.</p>
+                        </div>
+                        <div class="mt-auto border-t border-slate-700/50 pt-4">
+                            <button class="open-materials-btn w-full flex items-center justify-center py-2 px-4 bg-slate-700 hover:bg-red-600 rounded-lg text-sm font-bold text-white transition-all" data-session="5">
+                                <i class="h-4 w-4 mr-2" data-feather="folder"></i> Acessar Materiais
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="info-view" class="view-section hidden animate-fade-in pb-10">
+                 <button class="back-btn inline-flex items-center text-slate-400 hover:text-white mb-8 transition-colors group">
+                    <div class="p-1 rounded-full bg-slate-800 mr-2 group-hover:bg-slate-700"><i data-feather="arrow-left" class="h-4 w-4"></i></div>
+                    Voltar
+                </button>
+                <header class="mb-8 max-w-3xl">
+                    <h2 class="text-3xl font-bold font-serif leading-tight text-white">Resultados da Mentoria</h2>
+                </header>
+                <div class="bg-slate-800 rounded-xl border border-slate-700 p-8 space-y-6 text-slate-300 text-lg leading-relaxed max-w-4xl shadow-lg">
+                    <p>Essa Mentoria é 100% personalizada e exclusiva para você e sua vida financeira.</p>
+                    <p>Cada detalhe, cada ação, cada estratégia será desenvolvida para que você tenha uma vida financeira próspera e abundante.</p>
+                    
+                    <div class="flex items-start bg-blue-900/20 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                        <i data-feather="award" class="text-blue-500 mt-1 mr-3 shrink-0"></i>
+                        <p class="italic text-blue-100">"Quero que você saiba que eu estou 110% comprometido com sucesso dessa Mentoria."</p>
+                    </div>
+
+                    <p>Mas para que a Mentoria seja tudo o que esperamos eu também conto com você. Se comprometa a aplicar cada conteúdo e tarefa.</p>
+                    <p class="font-bold text-white pt-2 text-xl border-t border-slate-700 mt-6 pt-6">Bora?</p>
+                </div>
+            </section>
+
+            <section id="materials-view" class="view-section hidden animate-fade-in pb-10">
+                <button class="back-btn inline-flex items-center text-slate-400 hover:text-white mb-8 transition-colors group">
+                    <div class="p-1 rounded-full bg-slate-800 mr-2 group-hover:bg-slate-700"><i data-feather="arrow-left" class="h-4 w-4"></i></div>
+                    Voltar
+                </button>
+                <header class="mb-8">
+                    <h2 id="materials-title" class="text-3xl font-bold font-serif text-white"></h2>
+                    <p class="text-slate-400 mt-2">Faça o download ou acesse os links abaixo.</p>
+                </header>
+                <div id="materials-list-container" class="space-y-4 max-w-4xl"></div>
+            </section>
+
+            <section id="schedule-view" class="view-section hidden animate-fade-in pb-10">
+                <button class="back-btn inline-flex items-center text-slate-400 hover:text-white mb-8 transition-colors group">
+                    <div class="p-1 rounded-full bg-slate-800 mr-2 group-hover:bg-slate-700"><i data-feather="arrow-left" class="h-4 w-4"></i></div>
+                    Voltar
+                </button>
+                <header class="mb-8">
+                    <h2 class="text-3xl font-bold font-serif flex items-center text-white">
+                        <i data-feather="check-square" class="h-8 w-8 mr-4 text-blue-500"></i>Cronograma
+                    </h2>
+                </header>
+                <div class="bg-slate-800 rounded-xl border border-slate-700 shadow-lg p-8 max-w-3xl">
+                    <div class="mb-8">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-bold text-slate-300 uppercase tracking-wide">Progresso da Mentoria</span>
+                            <span id="progress-text" class="text-sm font-bold text-blue-400">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-900 rounded-full h-3 border border-slate-700">
+                            <div id="progress-bar" class="bg-blue-600 h-full rounded-full transition-all duration-500 ease-out shadow-[0_0_15px_rgba(37,99,235,0.6)]" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div id="schedule-checklist" class="space-y-3">
+                        <label class="group flex items-center bg-slate-900/50 p-4 rounded-lg cursor-pointer hover:bg-slate-700/50 border border-slate-700 hover:border-slate-500 transition-all select-none">
+                            <div class="relative flex items-center">
+                                <input type="checkbox" class="peer h-5 w-5 rounded bg-slate-800 border-slate-600 text-blue-600 focus:ring-blue-500 focus:ring-offset-slate-900 cursor-pointer">
+                            </div>
+                            <span class="ml-4 text-slate-300 group-hover:text-white transition-colors">SESSÃO 1 - Diagnóstico e Orçamento</span>
+                        </label>
+                        <label class="group flex items-center bg-slate-900/50 p-4 rounded-lg cursor-pointer hover:bg-slate-700/50 border border-slate-700 hover:border-slate-500 transition-all select-none">
+                            <input type="checkbox" class="h-5 w-5 rounded bg-slate-800 border-slate-600 text-blue-600 focus:ring-blue-500 focus:ring-offset-slate-900 cursor-pointer">
+                            <span class="ml-4 text-slate-300 group-hover:text-white transition-colors">SESSÃO 2 - Blindagem Mental</span>
+                        </label>
+                        <label class="group flex items-center bg-slate-900/50 p-4 rounded-lg cursor-pointer hover:bg-slate-700/50 border border-slate-700 hover:border-slate-500 transition-all select-none">
+                            <input type="checkbox" class="h-5 w-5 rounded bg-slate-800 border-slate-600 text-blue-600 focus:ring-blue-500 focus:ring-offset-slate-900 cursor-pointer">
+                            <span class="ml-4 text-slate-300 group-hover:text-white transition-colors">SESSÃO 3 - Definição de Metas</span>
+                        </label>
+                        <label class="group flex items-center bg-slate-900/50 p-4 rounded-lg cursor-pointer hover:bg-slate-700/50 border border-slate-700 hover:border-slate-500 transition-all select-none">
+                            <input type="checkbox" class="h-5 w-5 rounded bg-slate-800 border-slate-600 text-blue-600 focus:ring-blue-500 focus:ring-offset-slate-900 cursor-pointer">
+                            <span class="ml-4 text-slate-300 group-hover:text-white transition-colors">SESSÃO 4 - Estratégia de Investimentos</span>
+                        </label>
+                        <label class="group flex items-center bg-slate-900/50 p-4 rounded-lg cursor-pointer hover:bg-slate-700/50 border border-slate-700 hover:border-slate-500 transition-all select-none">
+                            <input type="checkbox" class="h-5 w-5 rounded bg-slate-800 border-slate-600 text-blue-600 focus:ring-blue-500 focus:ring-offset-slate-900 cursor-pointer">
+                            <span class="ml-4 text-slate-300 group-hover:text-white transition-colors">SESSÃO 5 - Encerramento</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <section id="drive-view" class="view-section hidden animate-fade-in pb-10">
+                <button class="back-btn inline-flex items-center text-slate-400 hover:text-white mb-8 transition-colors group">
+                    <div class="p-1 rounded-full bg-slate-800 mr-2 group-hover:bg-slate-700"><i data-feather="arrow-left" class="h-4 w-4"></i></div>
+                    Voltar
+                </button>
+                <header class="mb-8">
+                    <h2 class="text-3xl font-bold font-serif flex items-center text-white">
+                        <i data-feather="hard-drive" class="h-8 w-8 mr-4 text-green-500"></i>Acesso ao Drive
+                    </h2>
+                </header>
+                <div class="grid gap-4 max-w-4xl">
+                    <a href="#" target="_blank" class="flex items-center bg-slate-800 p-5 rounded-lg border border-slate-700 hover:border-blue-500 hover:bg-slate-700/80 transition-all duration-200 group">
+                        <div class="bg-blue-900/30 p-3 rounded-lg mr-4 group-hover:bg-blue-600 group-hover:text-white text-blue-400 transition-colors">
+                            <i data-feather="folder" class="h-6 w-6"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <span class="font-bold text-lg block text-white">Painel Financeiro</span>
+                            <span class="text-xs text-slate-400">Google Sheets</span>
+                        </div>
+                        <i data-feather="external-link" class="h-5 w-5 text-slate-500 group-hover:text-white"></i>
+                    </a>
+                    
+                    <a href="#" target="_blank" class="flex items-center bg-slate-800 p-5 rounded-lg border border-slate-700 hover:border-blue-500 hover:bg-slate-700/80 transition-all duration-200 group">
+                        <div class="bg-blue-900/30 p-3 rounded-lg mr-4 group-hover:bg-blue-600 group-hover:text-white text-blue-400 transition-colors">
+                            <i data-feather="folder" class="h-6 w-6"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <span class="font-bold text-lg block text-white">Raio-X Financeiro</span>
+                            <span class="text-xs text-slate-400">PDF Editável</span>
+                        </div>
+                        <i data-feather="external-link" class="h-5 w-5 text-slate-500 group-hover:text-white"></i>
+                    </a>
+
+                    <a href="#" target="_blank" class="flex items-center bg-slate-800 p-5 rounded-lg border border-slate-700 hover:border-red-500 hover:bg-slate-700/80 transition-all duration-200 group">
+                        <div class="bg-red-900/30 p-3 rounded-lg mr-4 group-hover:bg-red-600 group-hover:text-white text-red-400 transition-colors">
+                            <i data-feather="youtube" class="h-6 w-6"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <span class="font-bold text-lg block text-white">Vídeos Tutoriais</span>
+                            <span class="text-xs text-slate-400">Playlist Exclusiva</span>
+                        </div>
+                        <i data-feather="external-link" class="h-5 w-5 text-slate-500 group-hover:text-white"></i>
+                    </a>
+                </div>
+            </section>
+
+            <section id="contract-view" class="view-section hidden animate-fade-in pb-10">
+                <button class="back-btn inline-flex items-center text-slate-400 hover:text-white mb-8 transition-colors group">
+                    <div class="p-1 rounded-full bg-slate-800 mr-2 group-hover:bg-slate-700"><i data-feather="arrow-left" class="h-4 w-4"></i></div>
+                    Voltar
+                </button>
+                <header class="mb-8">
+                    <h2 class="text-3xl font-bold font-serif flex items-center text-white">
+                        <i data-feather="file-text" class="h-8 w-8 mr-4 text-slate-400"></i>Contrato
+                    </h2>
+                </header>
+                <div class="space-y-4 max-w-4xl">
+                    <a href="#" target="_blank" class="flex items-center bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-slate-500 transition-all duration-200 group">
+                        <div class="bg-slate-700 p-3 rounded-lg mr-4 group-hover:bg-slate-600">
+                             <i data-feather="download" class="h-6 w-6 text-blue-400"></i>
+                        </div>
+                        <span class="flex-grow font-semibold text-white">Baixar cópia do contrato em PDF</span>
+                        <i data-feather="arrow-right" class="h-5 w-5 text-slate-500 group-hover:text-white"></i>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="./script.js"></script>
+</body>
+</html>
